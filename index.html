@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Name — Art Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=Newsreader:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --wall: #e8e9e6;
+    --frame: #ffffff;
+    --ink: #1f2428;
+    --muted: #5d6670;
+    --cobalt: #2a49d4;
+    --shadow: rgba(31, 36, 40, .18);
+    --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+    --body: "Newsreader", Georgia, "Times New Roman", serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --wall: #1d2125;
+      --frame: #2a3036;
+      --ink: #eceeea;
+      --muted: #a2abb4;
+      --cobalt: #8ea2ff;
+      --shadow: rgba(0, 0, 0, .5);
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--wall);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+  a { color: var(--cobalt); }
+  :focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; }
+
+  /* ---------- Header ---------- */
+  header.site {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 4rem 1.5rem 2rem;
+  }
+  header.site h1 {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(3rem, 11vw, 8.5rem);
+    line-height: .92;
+    letter-spacing: -.035em;
+    margin: 0 0 1.5rem;
+  }
+  header.site p.statement {
+    max-width: 34rem;
+    margin: 0;
+    color: var(--muted);
+  }
+  nav.top {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 2rem;
+    font-family: var(--display);
+    font-weight: 600;
+  }
+  nav.top a { text-decoration: none; color: var(--ink); border-bottom: 2px solid transparent; }
+  nav.top a:hover { border-color: var(--cobalt); }
+
+  /* ---------- Filters ---------- */
+  .filters {
+    max-width: 1200px;
+    margin: 2rem auto 1rem;
+    padding: 0 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+  }
+  .filters button {
+    font: 600 .95rem var(--display);
+    color: var(--ink);
+    background: transparent;
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    padding: .35rem 1rem;
+    cursor: pointer;
+  }
+  .filters button[aria-pressed="true"] {
+    background: var(--ink);
+    color: var(--wall);
+  }
+
+  /* ---------- Gallery wall ---------- */
+  main { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+  .wall {
+    column-count: 3;
+    column-gap: 2rem;
+    padding: 1rem 0 3rem;
+  }
+  @media (max-width: 900px) { .wall { column-count: 2; } }
+  @media (max-width: 560px) { .wall { column-count: 1; } }
+
+  figure.piece {
+    break-inside: avoid;
+    margin: 0 0 2rem;
+  }
+  figure.piece[hidden] { display: none; }
+  .frame {
+    background: var(--frame);
+    padding: .75rem;
+    box-shadow: 0 1px 2px var(--shadow), 0 12px 24px -12px var(--shadow);
+  }
+  .frame button {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: zoom-in;
+  }
+  .frame img { display: block; width: 100%; height: auto; }
+
+  /* Shown automatically when an image file isn't in /images yet */
+  .frame.missing button { cursor: default; }
+  .frame.missing img { display: none; }
+  .frame .placeholder { display: none; }
+  .frame.missing .placeholder {
+    display: grid;
+    place-items: center;
+    aspect-ratio: var(--ratio, 4 / 5);
+    padding: 1rem;
+    text-align: center;
+    font: 600 .9rem/1.4 var(--display);
+    color: var(--muted);
+    border: 2px dashed var(--muted);
+  }
+  .placeholder code { display: block; margin-top: .35rem; color: var(--cobalt); font-size: 1rem; }
+
+  figcaption { padding: .75rem .25rem 0; }
+  figcaption .title { font-family: var(--display); font-weight: 600; line-height: 1.25; }
+  figcaption .meta { color: var(--muted); font-size: 1rem; }
+
+  /* ---------- About + contact ---------- */
+  section.about, section.contact {
+    border-top: 2px solid var(--ink);
+    padding: 3rem 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 2rem;
+  }
+  @media (max-width: 700px) {
+    section.about, section.contact { grid-template-columns: 1fr; }
+  }
+  section h2 {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 2rem;
+    letter-spacing: -.02em;
+    margin: 0;
+  }
+  .about .portrait { margin-top: 1.5rem; max-width: 16rem; }
+  .about .portrait.missing img { display: none; }
+  .about .portrait.missing .placeholder {
+    display: grid; place-items: center; aspect-ratio: 1; text-align: center; padding: 1rem;
+    border: 2px dashed var(--muted); color: var(--muted); font: 600 .9rem/1.4 var(--display);
+  }
+  .about .portrait .placeholder { display: none; }
+  .about .portrait img { width: 100%; display: block; }
+  .prose { max-width: 38rem; }
+  .prose p { margin: 0 0 1rem; }
+  .contact ul { list-style: none; margin: 0; padding: 0; font-family: var(--display); font-weight: 600; }
+  .contact li { margin-bottom: .5rem; }
+
+  footer {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1.5rem 1.5rem 3rem;
+    color: var(--muted);
+    font-size: 1rem;
+  }
+
+  /* ---------- Lightbox ---------- */
+  dialog {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    max-width: 94vw;
+    max-height: 94vh;
+    color: #fff;
+  }
+  dialog::backdrop { background: rgba(10, 12, 14, .88); }
+  dialog img { display: block; max-width: 94vw; max-height: 82vh; margin: 0 auto; }
+  dialog .cap { text-align: center; padding-top: .75rem; font-family: var(--display); }
+  dialog .close {
+    position: fixed; top: 1rem; right: 1rem;
+    font: 600 1rem var(--display);
+    background: #fff; color: #1f2428;
+    border: 0; border-radius: 999px; padding: .5rem 1.1rem; cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <!-- EDIT: your name and a short statement -->
+  <h1>Your Name</h1>
+  <p class="statement">Metalworker and sculptor working with steel, clay, and whatever is in the studio. This is a selection of recent work.</p>
+  <nav class="top" aria-label="Page sections">
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<!-- EDIT: change or add categories here. Each piece's data-cat must match one of these. -->
+<div class="filters" role="group" aria-label="Filter artwork">
+  <button type="button" data-filter="all" aria-pressed="true">All</button>
+  <button type="button" data-filter="metal" aria-pressed="false">Metal</button>
+  <button type="button" data-filter="sculpture" aria-pressed="false">Sculpture</button>
+</div>
+
+<main id="work">
+  <!--
+    HOW TO ADD YOUR ART
+    1. Put your image files in a folder named "images" next to this index.html.
+    2. Name them to match the src below (artwork-1.jpg, artwork-2.jpg, ...) or change the src to your file names.
+    3. Edit the title and details in each <figcaption>.
+    To add another piece, copy one <figure> block and paste it below the last one.
+    data-ratio is only for the placeholder shape (width / height). Your real image keeps its own shape.
+  -->
+  <div class="wall" id="wall">
+
+    <figure class="piece" data-cat="metal">
+      <div class="frame" style="--ratio: 4 / 5">
+        <button type="button" aria-label="View Title of piece 1 larger"><img src="images/Danny_Ness_CoatRack_1.jpg" alt="Title of piece 1"></button>
+        <div class="placeholder">Add your image<code>images/Danny_Ness_CoatRack_1.jpg</code></div>
+      </div>
+      <figcaption><div class="title">Title of piece 1</div><div class="meta">Welded steel, 2025</div></figcaption>
+    </figure>
+
+    <figure class="piece" data-cat="sculpture">
+      <div class="frame" style="--ratio: 1 / 1">
+        <button type="button" aria-label="View Title of piece 2 larger"><img src="images/artwork-2.jpg" alt="Title of piece 2"></button>
+        <div class="placeholder">Add your image<code>images/artwork-2.jpg</code></div>
+      </div>
+      <figcaption><div class="title">Title of piece 2</div><div class="meta">Clay, 2025</div></figcaption>
+    </figure>
+
+    <figure class="piece" data-cat="sculpture">
+      <div class="frame" style="--ratio: 3 / 2">
+        <button type="button" aria-label="View Title of piece 3 larger"><img src="images/artwork-3.jpg" alt="Title of piece 3"></button>
+        <div class="placeholder">Add your image<code>images/artwork-3.jpg</code></div>
+      </div>
+      <figcaption><div class="title">Title of piece 3</div><div class="meta">Bronze, 2024</div></figcaption>
+    </figure>
+
+    <figure class="piece" data-cat="metal">
+      <div class="frame" style="--ratio: 2 / 3">
+        <button type="button" aria-label="View Title of piece 4 larger"><img src="images/artwork-4.jpg" alt="Title of piece 4"></button>
+        <div class="placeholder">Add your image<code>images/artwork-4.jpg</code></div>
+      </div>
+      <figcaption><div class="title">Title of piece 4</div><div class="meta">Forged iron, 2024</div></figcaption>
+    </figure>
+
+    <figure class="piece" data-cat="sculpture">
+      <div class="frame" style="--ratio: 4 / 3">
+        <button type="button" aria-label="View Title of piece 5 larger"><img src="images/artwork-5.jpg" alt="Title of piece 5"></button>
+        <div class="placeholder">Add your image<code>images/artwork-5.jpg</code></div>
+      </div>
+      <figcaption><div class="title">Title of piece 5</div><div class="meta">Stone, 2024</div></figcaption>
+    </figure>
+
+    <figure class="piece" data-cat="metal">
+      <div class="frame" style="--ratio: 4 / 5">
+        <button type="button" aria-label="View Title of piece 6 larger"><img src="images/artwork-6.jpg" alt="Title of piece 6"></button>
+        <div class="placeholder">Add your image<code>images/artwork-6.jpg</code></div>
+      </div>
+      <figcaption><div class="title">Title of piece 6</div><div class="meta">Copper, 2023</div></figcaption>
+    </figure>
+
+    <figure class="piece" data-cat="metal">
+      <div class="frame" style="--ratio: 1 / 1">
+        <button type="button" aria-label="View Title of piece 7 larger"><img src="images/artwork-7.jpg" alt="Title of piece 7"></button>
+        <div class="placeholder">Add your image<code>images/artwork-7.jpg</code></div>
+      </div>
+      <figcaption><div class="title">Title of piece 7</div><div class="meta">Cast aluminum, 2023</div></figcaption>
+    </figure>
+
+    <figure class="piece" data-cat="sculpture">
+      <div class="frame" style="--ratio: 3 / 4">
+        <button type="button" aria-label="View Title of piece 8 larger"><img src="images/artwork-8.jpg" alt="Title of piece 8"></button>
+        <div class="placeholder">Add your image<code>images/artwork-8.jpg</code></div>
+      </div>
+      <figcaption><div class="title">Title of piece 8</div><div class="meta">Wood, 2023</div></figcaption>
+    </figure>
+
+    <figure class="piece" data-cat="metal">
+      <div class="frame" style="--ratio: 3 / 2">
+        <button type="button" aria-label="View Title of piece 9 larger"><img src="images/artwork-9.jpg" alt="Title of piece 9"></button>
+        <div class="placeholder">Add your image<code>images/artwork-9.jpg</code></div>
+      </div>
+      <figcaption><div class="title">Title of piece 9</div><div class="meta">Sheet steel, 2022</div></figcaption>
+    </figure>
+
+  </div>
+
+  <section class="about" id="about">
+    <div>
+      <h2>About</h2>
+      <!-- EDIT: put a photo of yourself at images/profile.jpg (or delete this block) -->
+      <div class="portrait">
+        <img src="images/profile.jpg" alt="Portrait of the artist">
+        <div class="placeholder">Optional portrait<br>images/profile.jpg</div>
+      </div>
+    </div>
+    <div class="prose">
+      <p>Write a few sentences about yourself here: where you work, what you make, and what you're interested in.</p>
+      <p>Add a second paragraph about your process, materials, or education if you'd like.</p>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <h2>Contact</h2>
+    <!-- EDIT: replace with your real details -->
+    <ul>
+      <li><a href="mailto:you@example.com">you@example.com</a></li>
+      <li><a href="https://instagram.com/yourhandle">Instagram: @yourhandle</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer>© <span id="year"></span> Your Name. All artwork is copyrighted by the artist.</footer>
+
+<dialog id="viewer" aria-label="Enlarged artwork">
+  <button type="button" class="close" id="closeViewer">Close</button>
+  <img id="viewerImg" alt="">
+  <div class="cap" id="viewerCap"></div>
+</dialog>
+
+<script>
+  // Mark any image that can't be found so its placeholder shows instead
+  function markMissing(img) {
+    var holder = img.closest('.frame') || img.closest('.portrait');
+    if (holder) holder.classList.add('missing');
+  }
+  document.querySelectorAll('.frame img, .portrait img').forEach(function (img) {
+    img.addEventListener('error', function () { markMissing(img); });
+    if (img.complete && img.naturalWidth === 0) markMissing(img);
+  });
+
+  // Category filters
+  var buttons = document.querySelectorAll('.filters button');
+  var pieces = document.querySelectorAll('figure.piece');
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      buttons.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      var f = btn.dataset.filter;
+      pieces.forEach(function (p) { p.hidden = !(f === 'all' || p.dataset.cat === f); });
+    });
+  });
+
+  // Click a piece to view it larger
+  var viewer = document.getElementById('viewer');
+  var viewerImg = document.getElementById('viewerImg');
+  var viewerCap = document.getElementById('viewerCap');
+  pieces.forEach(function (p) {
+    var btn = p.querySelector('.frame button');
+    btn.addEventListener('click', function () {
+      var img = p.querySelector('img');
+      if (p.querySelector('.frame').classList.contains('missing')) return;
+      viewerImg.src = img.src;
+      viewerImg.alt = img.alt;
+      viewerCap.textContent = p.querySelector('figcaption').innerText.replace(/\n+/g, ' — ');
+      viewer.showModal();
+    });
+  });
+  document.getElementById('closeViewer').addEventListener('click', function () { viewer.close(); });
+  viewer.addEventListener('click', function (e) { if (e.target === viewer) viewer.close(); });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
