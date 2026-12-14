@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Danny Ness — Art Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&family=Newsreader:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  /* Trade Gothic Next Condensed is a licensed font. Put your licensed files in a "fonts" folder
+     next to this index.html and name them as below (or change the file names here).
+     Until then the page uses Barlow Condensed, a free look-alike. */
+  @font-face {
+    font-family: "Trade Gothic Next Condensed";
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+    src: local("Trade Gothic Next Condensed"), local("TradeGothicNextCond-Regular"),
+         url("fonts/TradeGothicNextCondensed-Regular.woff2") format("woff2");
+  }
+  @font-face {
+    font-family: "Trade Gothic Next Condensed";
+    font-weight: 600 800;
+    font-style: normal;
+    font-display: swap;
+    src: local("Trade Gothic Next Condensed Bold"), local("TradeGothicNextCond-Bold"),
+         url("fonts/TradeGothicNextCondensed-Bold.woff2") format("woff2");
+  }
+  :root {
+    --wall: #b52532;
+    --frame: #ffffff;
+    --ink: #ffffff;
+    --muted: #ffe3e3;
+    --cobalt: #ffffff;
+    --frame-ink: #1f2428;
+    --ph: #5d6670;
+    --ph-link: #2a49d4;
+    --shadow: rgba(60, 0, 0, .35);
+    --display: "Trade Gothic Next Condensed", "Barlow Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+    --body: "Newsreader", Georgia, "Times New Roman", serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --wall: #8f1724;
+      --frame: #2a3036;
+      --ink: #ffffff;
+      --muted: #ffd0d0;
+      --cobalt: #ffffff;
+      --frame-ink: #ffffff;
+      --ph: #ffd0d0;
+      --ph-link: #ffffff;
+      --shadow: rgba(0, 0, 0, .5);
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--wall);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+  a { color: var(--cobalt); text-underline-offset: 3px; }
+  :focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; }
+
+  /* ---------- Title page (first screen) ---------- */
+  .title-page {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem 4rem 0;
+    color: var(--ink);
+    font-family: var(--display);
+    background-color: var(--wall);
+    /* EDIT: change the photo here. The red wash keeps the white text readable. */
+    background-image:
+      linear-gradient(color-mix(in srgb, var(--wall) 90%, transparent) 0%,
+                      color-mix(in srgb, var(--wall) 70%, transparent) 30%,
+                      color-mix(in srgb, var(--wall) 70%, transparent) 70%,
+                      color-mix(in srgb, var(--wall) 92%, transparent) 100%),
+      url("images/title-installation.jpg");
+    background-size: cover;
+    background-position: center;
+  }
+  .title-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .75rem 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--ink);
+    font-weight: 600;
+    font-size: 1.25rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .title-bar:last-child { border-bottom: 0; border-top: 2px solid var(--ink); padding: 1rem 0 0; justify-content: flex-end; }
+  .title-bar a { color: var(--ink); text-decoration: none; border-bottom: 2px solid transparent; }
+  .title-bar a:hover { border-bottom-color: var(--ink); }
+  .title-nav { display: flex; gap: 1.75rem; }
+  .title-main { flex: 1; display: flex; justify-content: flex-end; align-items: flex-start; padding: 2rem 0 3rem; }
+  .title-text { display: flex; flex-direction: column; align-items: flex-end; text-align: right; gap: 1.75rem; }
+  .title-tag {
+    margin: 0;
+    font-weight: 700;
+    font-size: clamp(4rem, 15vw, 11rem);
+    line-height: .88;
+    letter-spacing: .01em;
+    text-transform: uppercase;
+    text-shadow: 0 2px 24px rgba(90, 0, 10, .45);
+  }
+  @media (max-width: 700px) { .title-page { padding: .75rem 1.25rem .25rem; } .title-bar { font-size: 1.05rem; } }
+
+  .title-bar:last-child { min-height: 1.5rem; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  /* ---------- Header ---------- */
+  header.site {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: .75rem 1.5rem 2rem;
+  }
+  /* Name + statement on the left, image on the right, stretched to the same height
+     so the image's bottom lines up with the bottom of the statement. */
+  .intro-text { container-type: inline-size; }
+  .intro {
+    display: grid;
+    grid-template-columns: minmax(min-content, 34rem) minmax(10rem, 1fr);   /* text column = statement width; image takes the rest */
+    gap: 1rem 2.5rem;
+    align-items: stretch;
+  }
+  .name-image {
+    position: relative;
+    min-height: 12rem;
+    background: none;
+    box-shadow: 0 1px 2px var(--shadow), 0 10px 20px -12px var(--shadow);
+  }
+  .name-image img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;          /* use "contain" to show the whole image instead of cropping */
+    object-position: center;
+  }
+  .name-image .placeholder { display: none; }
+  .name-image.missing { background: none; box-shadow: none; }
+  .name-image.missing img { display: none; }
+  .name-image.missing .placeholder {
+    position: absolute; inset: 0;
+    display: grid; place-items: center; align-content: center;
+    padding: 1rem; text-align: center;
+    font: 600 .9rem/1.4 var(--display); color: var(--muted); border: 2px dashed var(--muted);
+  }
+  .name-image .placeholder code { display: block; margin-top: .35rem; color: var(--cobalt); font-size: .9rem; word-break: break-all; }
+  @media (max-width: 800px) {
+    .intro { grid-template-columns: minmax(0, 1fr); }
+    .name-image { min-height: 0; height: clamp(14rem, 60vw, 22rem); }
+  }
+
+  header.site h1 {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(2.5rem, 8vw, 7rem);          /* fallback for older browsers */
+    font-size: clamp(2.5rem, 19cqi, 8.5rem);      /* scales with the text column so the name always fits on one line */
+    white-space: nowrap;
+    line-height: .92;
+    letter-spacing: -.01em;
+    margin: 0 0 1.5rem;
+  }
+  header.site p.statement {
+    max-width: 34rem;
+    margin: 0;
+    color: var(--muted);
+  }
+  /* ---------- Section links + category filters: one compact bar ---------- */
+  .bar { max-width: 1200px; margin: 0 auto 1rem; padding: 0 1.5rem; }   /* 2rem of space above (from the header) and 2rem below (1rem here + 1rem on the wall) */
+  .bar-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: .6rem 2rem;
+    padding: .75rem 0;
+    border-top: 2px solid var(--ink);
+    border-bottom: 2px solid var(--ink);
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 1.1rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  nav.top, .filters { display: flex; flex-wrap: wrap; gap: .35rem 1.6rem; }
+  nav.top a { color: var(--ink); text-decoration: none; border-bottom: 2px solid transparent; }
+  nav.top a:hover { border-bottom-color: var(--ink); }
+  .filters button {
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    color: var(--muted);
+    background: none;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    padding: 0;
+    cursor: pointer;
+  }
+  .filters button:hover { color: var(--ink); }
+  .filters button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+
+  /* ---------- Category text block (appears above the images when a category is selected) ---------- */
+  .cat-text {
+    max-width: 46rem;
+    margin: 0;
+    padding: 1.25rem 0 .25rem;
+    font-family: var(--body);   /* same font, size and spacing as the About text */
+    font-size: 1.125rem;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+  .cat-text p { margin: 0 0 1rem; }
+  .cat-text[hidden] { display: none; }
+
+  /* Is it violent?: align the artwork precisely with the text column. */
+  .category-intro { display: grid; grid-template-columns: minmax(0, 58fr) minmax(0, 42fr); gap: clamp(1.25rem, 3vw, 2rem); align-items: stretch; }
+  .category-intro .cat-text { max-width: none; }
+  .category-intro:has(.intro-artwork:not([hidden])) { margin-top: 2.5rem; }
+  .category-intro:has(.intro-artwork:not([hidden])) .cat-text p:last-child { margin-bottom: 0; }
+  .category-intro:has(.intro-artwork:not([hidden])) .cat-text { padding-top: 0; }
+  .category-intro .intro-artwork { margin: 0; min-width: 0; position: relative; }
+  .category-intro .intro-artwork[hidden] { display: none; }
+  .category-intro .intro-artwork .frame { position: absolute; inset: 0; aspect-ratio: auto; overflow: hidden; }
+  .category-intro .intro-artwork .frame:not(.missing) img { width: 100%; height: 100%; object-fit: cover; }
+  .category-intro .intro-artwork .frame.missing .placeholder { height: 100%; aspect-ratio: auto; }
+  @media (max-width: 700px) {
+    .category-intro { grid-template-columns: 1fr; }
+    .category-intro .intro-artwork { position: static; aspect-ratio: 2 / 3; }
+    .category-intro .intro-artwork .frame { position: relative; width: 100%; height: 100%; }
+  }
+  /* ---------- Gallery wall ---------- */
+  main { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+  .wall {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .75rem;
+    align-items: start;
+    padding: 1rem 0 3rem;
+  }
+  @media (max-width: 900px) { .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .wall { grid-template-columns: minmax(0, 1fr); } }
+
+  /* Once the script has measured the images, the wall becomes columns filled shortest-first,
+     which keeps a left-to-right, top-to-bottom reading order without big gaps. */
+  .wall.masonry { display: flex; align-items: flex-start; gap: .75rem; }
+  .wall.masonry .col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: .75rem; }
+
+  figure.piece {
+    margin: 0;
+  }
+  figure.piece[hidden] { display: none; }
+  .frame {
+    background: none;
+    padding: 0;
+    box-shadow: 0 1px 2px var(--shadow), 0 10px 20px -12px var(--shadow);
+  }
+  .frame.missing { background: var(--frame); padding: .75rem; }
+  .frame button {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: zoom-in;
+  }
+  .frame img { display: block; width: 100%; height: auto; }
+
+  /* Shown automatically when an image file isn't in /images yet */
+  .frame.missing button { cursor: default; }
+  .frame.missing img { display: none; }
+  .frame .placeholder { display: none; }
+  .frame.missing .placeholder {
+    display: grid;
+    place-items: center;
+    aspect-ratio: var(--ratio, 4 / 5);
+    padding: 1rem;
+    text-align: center;
+    font: 600 .9rem/1.4 var(--display);
+    color: var(--ph);
+    border: 2px dashed var(--ph);
+  }
+  .frame .placeholder code { display: block; margin-top: .35rem; color: var(--ph-link); font-size: 1rem; }
+
+  /* Extra images of the same piece: hidden on the wall, shown in the viewer */
+  .more { display: none; }
+  .frame { position: relative; }
+
+  /* Captions appear over the bottom of the image on hover or keyboard focus.
+     On touch screens there is no hover, so tapping a piece opens the viewer, which shows the caption. */
+  .frame figcaption {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    padding: 3rem 1rem .9rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 1rem;
+    background: linear-gradient(to top, rgba(10, 12, 14, .85), rgba(10, 12, 14, 0));
+    opacity: 0;
+    transform: translateY(.4rem);
+    transition: opacity .2s ease, transform .2s ease;
+    pointer-events: none;
+  }
+  .frame:hover figcaption, .frame:focus-within figcaption { opacity: 1; transform: none; }
+  .frame figcaption .title { font-family: var(--display); font-weight: 700; font-size: 1.3rem; line-height: 1.15; color: #fff; }
+  .frame figcaption .meta { color: rgba(255, 255, 255, .85); font-size: 1rem; line-height: 1.4; margin-top: .15rem; }
+  .frame figcaption .title, .frame figcaption .meta { grid-column: 1; }
+  .frame figcaption .badge {
+    grid-column: 2; grid-row: 1 / span 2; align-self: end;
+    font: 600 1rem/1.4 var(--display); color: rgba(255, 255, 255, .85); white-space: nowrap;
+  }
+  @media (hover: none) { .frame figcaption { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .frame figcaption { transition: none; transform: none; } }
+
+  /* ---------- About + CV ---------- */
+  section.about, section.cv {
+    border-top: 2px solid var(--ink);
+    padding: 3rem 0;
+    display: grid;
+    grid-template-columns: 9rem minmax(0, 1fr);
+    gap: 2rem;
+  }
+  @media (max-width: 700px) {
+    section.about, section.cv { grid-template-columns: 1fr; }
+  }
+  section h2 {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 2rem;
+    letter-spacing: -.02em;
+    margin: 0;
+  }
+  .about .portrait {
+    float: left;
+    width: 16rem;
+    max-width: 45%;
+    margin: .35rem 1.75rem 1rem 0;
+  }
+  @media (max-width: 480px) {
+    .about .portrait { float: none; width: 100%; max-width: 16rem; margin: 0 0 1.5rem; }
+  }
+  .about .portrait.missing img { display: none; }
+  .about .portrait.missing .placeholder {
+    display: grid; place-items: center; aspect-ratio: 1; text-align: center; padding: 1rem;
+    border: 2px dashed var(--muted); color: var(--muted); font: 600 .9rem/1.4 var(--display);
+  }
+  .about .portrait .placeholder { display: none; }
+  .about .portrait img { width: 100%; display: block; }
+  .prose { max-width: 64rem; }
+  .prose p { margin: 0 0 1rem; }
+  .prose .bio-title {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1.9rem;
+    line-height: 1.1;
+    letter-spacing: .01em;
+    margin: 2rem 0 .75rem;
+  }
+  .prose .bio-title:first-child, .prose .portrait + .bio-title { margin-top: 0; }
+  .cv ul, .contact ul { list-style: none; margin: 0; padding: 0; font-family: var(--display); font-weight: 600; }
+  .cv li, .contact li { margin-bottom: .5rem; }
+  .cv-list li { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 1rem; }
+  .cv .yr { color: var(--muted); }
+  .cv .cv-bullets { list-style: disc; padding-left: 1.25rem; font-family: var(--body); font-weight: 400; }
+  .cv .cv-bullets li { margin-bottom: .35rem; }
+  .cv-job { margin: 0 0 1.75rem; }
+  .cv-job-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .15rem 1.5rem; font-family: var(--display); font-weight: 700; font-size: 1.25rem; }
+  .cv-job-head .yr { font-weight: 600; white-space: nowrap; }
+  .cv-job-sub { margin: 0; color: var(--muted); font-style: italic; }
+  @media (max-width: 560px) { .cv-list li { grid-template-columns: 1fr; gap: 0; } }
+
+  footer {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1.5rem 1.5rem 3rem;
+    color: var(--muted);
+    font-size: 1rem;
+  }
+
+  /* ---------- Lightbox ---------- */
+  dialog {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    max-width: 94vw;
+    max-height: 94vh;
+    color: #fff;
+  }
+  dialog::backdrop { background: rgba(10, 12, 14, .88); }
+  dialog img { display: block; max-width: 94vw; max-height: 82vh; margin: 0 auto; }
+  dialog .cap { text-align: center; padding-top: .75rem; font-family: var(--display); }
+  dialog .nav {
+    position: fixed; top: 50%; transform: translateY(-50%);
+    width: 3rem; height: 3rem;
+    font: 600 1.6rem/1 var(--display);
+    background: #fff; color: #1f2428;
+    border: 0; border-radius: 999px; cursor: pointer;
+  }
+  dialog .nav.prev { left: 1rem; }
+  dialog .nav.next { right: 1rem; }
+  dialog .nav[hidden] { display: none; }
+  dialog .count { text-align: center; font: 600 .9rem var(--display); opacity: .75; }
+  dialog .close {
+    position: fixed; top: 1rem; right: 1rem;
+    font: 600 1rem var(--display);
+    background: #fff; color: #1f2428;
+    border: 0; border-radius: 999px; padding: .5rem 1.1rem; cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<!-- TITLE PAGE: the first screen. Edit the words below; change the photo in the .title-page CSS. -->
+<section class="title-page" aria-label="Title page">
+  <div class="title-bar">
+    <span>Danny Ness</span>
+    <nav class="title-nav" aria-label="Page sections">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#cv">CV</a>
+    </nav>
+  </div>
+  <div class="title-main">
+    <div class="title-text">
+      <p class="title-tag">RESIST!</p>
+    </div>
+  </div>
+  <div class="title-bar">
+    
+  </div>
+</section>
+
+<header class="site">
+  <!-- EDIT: your name and a short statement -->
+  <div class="intro">
+    <div class="intro-text">
+      <h1>Danny Ness</h1>
+      <p class="statement">As an artist I explore and expose the injustice I see in the world— anger with the status quo, and hope for equality drive my practice. Making predominantly 3D objects, I use a wide variety of materials in my work. With an established background in metals, ceramics, and sculpture, I find myself intermingling materials outside of their traditional disciplinary contexts. Similarly, my conceptual narratives examine social justice though my own lived experience having grown up near Minneapolis and applies those experiences with a broader class-conscious lens.</p>
+    </div>
+    <!-- EDIT: put your image at images/IMG_6133.jpeg (or change the src) -->
+    <div class="name-image">
+      <img src="images/IMG_6133.jpeg" alt="">
+      <div class="placeholder">Add your image<code>images/name-image.jpg</code></div>
+    </div>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="bar-inner">
+    <nav class="top" aria-label="Page sections">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#cv">CV</a>
+    </nav>
+    <!-- EDIT: the two series sit in the middle of the bar; the other categories are on the right.
+         Each piece's data-cat must match one of these. -->
+    <div class="filters" role="group" aria-label="Filter by series">
+      <button type="button" data-filter="resist" aria-pressed="false">Resist!</button>
+      <button type="button" data-filter="violent" aria-pressed="false">Is it violent?</button>
+    </div>
+    <div class="filters" role="group" aria-label="Filter artwork">
+      <button type="button" data-filter="metal" aria-pressed="true">Metal</button>
+      <button type="button" data-filter="sculpture" aria-pressed="false">Sculpture</button>
+      <button type="button" data-filter="ceramics" aria-pressed="false">Ceramics</button>
+      <button type="button" data-filter="2d" aria-pressed="false">2D</button>
+      <button type="button" data-filter="all" aria-pressed="false">All</button>
+      <button type="button" data-filter="process" aria-pressed="false">Process</button>
+    </div>
+  </div>
+</div>
+
+<main id="work">
+  <!--
+    HOW TO ADD YOUR ART
+    1. Put your image files in a folder named "images" next to this index.html.
+    2. Name them to match the src below (artwork-1.jpg, artwork-2.jpg, ...) or change the src to your file names.
+    3. Edit the title and details in each <figcaption>.
+    To add another piece, copy one <figure> block and paste it below the last one.
+    CATEGORIES: data-cat can be "metal", "sculpture", "2d", "ceramics", "violent", "resist", or "process".
+    Give a piece several categories by separating them with spaces, e.g. data-cat="metal resist violent".
+    MORE PHOTOS OF ONE PIECE: add extra <img> tags inside the <div class="more"> in that piece's <figure>
+    (see piece 10). The first image is the cover; the rest open in the viewer with arrows, and a badge
+    on the cover shows how many images there are. Images that can't be found are skipped.
+    data-ratio is only for the placeholder shape (width / height). Your real image keeps its own shape.
+  -->
+  <div class="category-intro">
+    <div class="cat-text" id="catText" hidden></div>
+    <figure class="intro-artwork" id="violentIntroArtwork" hidden>
+      <div class="frame missing" style="--ratio: 2 / 3">
+        <!-- Replace the filename below with your image in the images folder. -->
+        <img id="violentIntroImage" src="images/is-it-violent-intro.jpg" alt="Is it violent? series introductory artwork">
+        <div class="placeholder">Add your image<code>images/is-it-violent-intro.jpg</code></div>
+        <figcaption><div class="title">Is it violent?</div><div class="meta">Cardstock, Bristol vellum paper, wax thread, 2026</div></figcaption>
+      </div>
+    </figure>
+  </div>
+
+  <div class="wall" id="wall">
+
+    <figure class="piece" data-cat="metal">
+      <div class="frame" style="--ratio: 4 / 5">
+        <button type="button" aria-label="View Title of piece 1 larger"><img src="images/Danny_Ness_CoatRack_1.jpg" alt="Coat Rack"></button>
+        <div class="placeholder">Add your image<code>images/Danny_Ness_CoatRack_1.jpg</code></div>
+        <figcaption><div class="title">Coat Rack</div><div class="meta">Forged steel, fabricated with traditional joinery, 2025</div></figcaption>
+      </div>
+<div class="more">
+          <img src="images/Danny_Ness_CoatRack_2.jpg" alt="Title of piece 10, detail">
+        </div>
+    </figure>
+
+    <figure class="piece" data-cat="metal resist">
+      <div class="frame" style="--ratio: 1 / 1">
+        <button type="button" aria-label="View Title of piece 2 larger"><img src="images/Danny_Ness_RESIST!_1.jpg" alt="Title of piece 2"></button>
+        <div class="placeholder">Add your image<code>images/Danny_Ness_RESIST!_1.jpg</code></div>
+        <figcaption><div class="title">RESIST! Belt Buckle</div><div class="meta">Cast aluminum, powder coat, 2025</div></figcaption>
+      </div>
+    </figure>
+
+    <figure class="piece" data-cat="metal">
+      <div class="frame" style="--ratio: 2 / 3">
+        <button type="button" aria-label="View Title of piece 3 larger"><img src="images/Danny_Ness_BabyBlues_Metals_4x9x3-42.jpg" alt="Title of piece 3"></button>
+        <div class="placeholder">Add your image<code>images/Danny_Ness_BabyBlues_Metals_4x9x3-42.jpg</code></div>
+        <figcaption><div class="title">Baby Blues </div><div class="meta">Chasing & repoussé, copper, brass, 2024</div></figcaption>
+      </div>
+<div class="more">
+          <img src="images/Danny_Ness_BabyBlues_Metals_4x9x3-43.jpg" alt="Title of piece 10, detail">
+        </div>
+    </figure>
+
+    <figure class="piece" data-cat="metal">
+      <div class="frame" style="--ratio: 2 / 3">
+        <button type="button" aria-label="View Title of piece 4 larger"><img src="images/IMG_7419.jpeg" alt="Title of piece 4"></button>
+        <div class="placeholder">Add your image<code>images/IMG_7419.jpeg</code></div>
+        <figcaption><div class="title">Texas Sun</div><div class="meta">Fabricated copper, brass, nickel, cold connections, 2023</div></figcaption>
+      </div>
+    </figure>
+
+    <figure class="piece" data-cat="metal">
+      <div class="frame" style="--ratio: 4 / 3">
+        <button type="button" aria-label="View Title of piece 5 larger"><img src="images/Danny_Ness_Untitled_Metals_11-8x21-2x13-42.jpg" alt="Title of piece 5"></button>
+        <div class="placeholder">Add your image<code>images/Danny_Ness_Untitled_Metals_11-8x21-2x13-42.jpg</code></div>
+        <figcaption><div class="title">Cuff</div><div class="meta">Hydraulic die formed copper, brass 2024</div></figcaption>
+      </div>
+<div class="more">
+          <img src="images/Danny_Ness_Untitled_Metals_11-8x21-2x13-41.jpg" alt="Title of piece 10, detail">
+        </div>
+    </figure>
+
+    <figure class="piece" data-cat="metal resist">
+      <div class="frame" style="--ratio: 4 / 5">
+        <button type="button" aria-label="View Title of piece 3 larger"><img src="images/Danny_Ness_HaveYouNoSenceofDecency_1.jpg" alt="Title of piece 3"></button>
+        <div class="placeholder">Add your image<code>images/Danny_Ness_HaveYouNoSenceofDecency_1.jpg</code></div>
+        <figcaption><div class="title">Have You No Sense of Decency?</div><div class="meta">Cast bronze, 2025</div></figcaption>
+      </div>
+<div class="more">
+          <img src="images/Danny_Ness_HaveYouNoSenceofDecency_2.jpg" alt="Title of piece 10, detail">
+        </div>
+    </figure>
+
+    <figure class="piece" data-cat="metal">
+      <div class="frame" style="--ratio: 2 / 1">
+        <button type="button" aria-label="View Title of piece 7 larger"><img src="images/Danny_Ness_PinkFish_1.jpg" alt="Title of piece 7"></button>
+        <div class="placeholder">Add your image<code>images/Danny_Ness_PinkFish_1.jpg</code></div>
+        <figcaption><div class="title">Pink Fish</div><div class="meta">Forged steel, spray paint, 2025</div></figcaption>
+      </div>
+<div class="more">
+          <img src="images/Danny_Ness_PinkFish_2.jpg" alt="Title of piece 10, detail">
+        </div>
+    </figure>
+
+    <figure class="piece" data-cat="metal">
+      <div class="frame" style="--ratio: 3 / 4">
+        <button type="button" aria-label="View Title of piece 8 larger"><img src="images/Danny_Ness_Spikes_Metals_2x3x1-82.jpg" alt="Title of piece 8"></button>
+        <div class="placeholder">Add your image<code>images/Danny_Ness_Spikes_Metals_2x3x1-82.jpg</code></div>
+        <figcaption><div class="title">Spikes</div><div class="meta">Cast bronze, shoe lace, 2024</div></figcaption>
+      </div>
+<div class="more">
+          <img src="images/Danny_Ness_Spikes_Metals_2x3x1-81.jpg" alt="Title of piece 10, detail">
+        </div>
+    </figure>
+
+    <figure class="piece" data-cat="ceramics">
+      <div class="frame" style="--ratio: 2 / 3">
+        <button type="button" aria-label="View Title of piece 9 larger"><img src="images/IMG_7552.jpeg" alt="Title of piece 9"></button>
+        <div class="placeholder">Add your image<code>images/IMG_7552.jpeg</code></div>
+        <figcaption><div class="title">Flower Pitcher</div><div class="meta">Wood fired, stoneware, 2026</div></figcaption>
+      </div>
+<div class="more">
+          <img src="images/IMG_7550.jpeg" alt="Title of piece 10, detail">
+        </div>
+    </figure>
+
+    <figure class="piece" data-cat="ceramics">
+      <div class="frame" style="--ratio: 4 / 5">
+        <button type="button" aria-label="View Title of piece 10 larger"><img src="images/IMG_7567.jpeg" alt="Title of piece 10"></button>
+        <div class="placeholder">Add your image<code>images/IMG_7567.jpeg</code></div>
+        <figcaption><div class="title">Untitled Mug</div><div class="meta">Wood fired, stoneware, 2025</div></figcaption>
+      </div>
+    </figure>
+
+<figure class="piece" data-cat="metal">
+      <div class="frame" style="--ratio: 4 / 5">
+        <button type="button" aria-label="View Title of piece 10 larger"><img src="images/IMG_8570.jpeg" alt="Title of piece 10"></button>
+        <div class="placeholder">Add your image<code>images/IMG_8570.jpeg</code></div>
+        <figcaption><div class="title">Silver Ring</div><div class="meta">Cast silver, 2024</div></figcaption>
+        <div class="more">
+          <img src="images/IMG_8572.jpeg" alt="Title of piece 10, detail">
+          <img src="images/IMG_8569.jpeg" alt="Title of piece 10, another view">
+        </div>
+      </div>
+    </figure>
+
+<figure class="piece" data-cat="2d">
+      <div class="frame" style="--ratio: 4 / 5">
+        <button type="button" aria-label="View Title of piece 10 larger"><img src="images/IMG_8891.jpeg" alt="Title of piece 10"></button>
+        <div class="placeholder">Add your image<code>images/IMG_8891.jpeg</code></div>
+        <figcaption><div class="title">Self Portrait</div><div class="meta">Charcoal on paper, 2024</div></figcaption>
+      </div>
+    </figure>
+
+<figure class="piece" data-cat="metal">
+      <div class="frame" style="--ratio: 4 / 5">
+        <button type="button" aria-label="View Title of piece 10 larger"><img src="images/IMG_9376.jpeg" alt="Title of piece 10"></button>
+        <div class="placeholder">Add your image<code>images/IMG_9376.jpeg</code></div>
+        <figcaption><div class="title">Bike Flag</div><div class="meta">Fabricated brass, aluminum pole, block printed cloth, 2026</div></figcaption>
+      </div>
+    </figure>
+
+<figure class="piece" data-cat="ceramics">
+      <div class="frame" style="--ratio: 4 / 5">
+        <button type="button" aria-label="View Title of piece 10 larger"><img src="images/IMG_7565.jpeg" alt="Title of piece 10"></button>
+        <div class="placeholder">Add your image<code>images/IMG_7565.jpeg</code></div>
+        <figcaption><div class="title">Untitled Mug</div><div class="meta">Wood fired, stoneware, 2026</div></figcaption>
+        <div class="more">
+          <img src="images/IMG_7564.jpeg" alt="Title of piece 10, detail">
+        </div>
+      </div>
+    </figure>
+
+<figure class="piece" data-cat="metal">
+      <div class="frame" style="--ratio: 4 / 5">
+        <button type="button" aria-label="View Title of piece 10 larger"><img src="images/IMG_7513.jpeg" alt="Title of piece 10"></button>
+        <div class="placeholder">Add your image<code>images/IMG_7513.jpeg</code></div>
+        <figcaption><div class="title">Copper Pendant</div><div class="meta">Forged copper, agate, 2023</div></figcaption>
+      </div>
+    </figure>
+
+<figure class="piece" data-cat="metal">
+      <div class="frame" style="--ratio: 4 / 5">
+        <button type="button" aria-label="View Title of piece 10 larger"><img src="images/IMG_7210.jpeg" alt="Title of piece 10"></button>
+        <div class="placeholder">Add your image<code>images/IMG_7210.jpeg</code></div>
+        <figcaption><div class="title">Band Ring</div><div class="meta">Copper, silver, 2023</div></figcaption>
+      </div>
+    </figure>
+
+<figure class="piece" data-cat="ceramics">
+      <div class="frame" style="--ratio: 4 / 5">
+        <button type="button" aria-label="View Title of piece 10 larger"><img src="images/IMG_4715.jpeg" alt="Title of piece 10"></button>
+        <div class="placeholder">Add your image<code>images/IMG_4715.jpeg</code></div>
+        <figcaption><div class="title">Untitled Mug</div><div class="meta">Wood fired, stoneware, 2026</div></figcaption>
+      </div>
+    </figure>
+
+<figure class="piece" data-cat="ceramics">
+      <div class="frame" style="--ratio: 4 / 5">
+        <button type="button" aria-label="View Title of piece 10 larger"><img src="images/IMG_4714.jpeg" alt="Title of piece 10"></button>
+        <div class="placeholder">Add your image<code>images/IMG_4714.jpeg</code></div>
+        <figcaption><div class="title">Untitled Cup</div><div class="meta">Wood fired, stoneware, 2025</div></figcaption>
+      </div>
+    </figure>
+
+<figure class="piece" data-cat="ceramics">
+      <div class="frame" style="--ratio: 4 / 5">
+        <button type="button" aria-label="View Title of piece 10 larger"><img src="images/IMG_4711.jpeg" alt="Title of piece 10"></button>
+        <div class="placeholder">Add your image<code>images/IMG_4711.jpeg</code></div>
+        <figcaption><div class="title">Untitled Mug</div><div class="meta">Wood fired, stoneware, 2025</div></figcaption>
+      </div>
+    </figure>
+
+<figure class="piece" data-cat="ceramics">
+      <div class="frame" style="--ratio: 4 / 5">
+        <button type="button" aria-label="View Title of piece 10 larger"><img src="images/IMG_4710.jpeg" alt="Title of piece 10"></button>
+        <div class="placeholder">Add your image<code>images/IMG_4710.jpeg</code></div>
+        <figcaption><div class="title">Untitled Mug</div><div class="meta">Wood fired, stoneware, 2025</div></figcaption>
+      </div>
+    </figure>
+
+<figure class="piece" data-cat="ceramics">
+      <div class="frame" style="--ratio: 4 / 5">
+        <button type="button" aria-label="View Title of piece 10 larger"><img src="images/IMG_4707.jpeg" alt="Title of piece 10"></button>
+        <div class="placeholder">Add your image<code>images/IMG_4707.jpeg</code></div>
+        <figcaption><div class="title">Untitled Mug</div><div class="meta">Wood fired, stoneware, 2025</div></figcaption>
+      </div>
+    </figure>
+
+<figure class="piece" data-cat="ceramics">
+      <div class="frame" style="--ratio: 4 / 5">
+        <button type="button" aria-label="View Title of piece 10 larger"><img src="images/IMG_4705.jpeg" alt="Title of piece 10"></button>
+        <div class="placeholder">Add your image<code>images/IMG_4705.jpeg</code></div>
+        <figcaption><div class="title">Untitled Mug</div><div class="meta">Wood fired, stoneware, 2025</div></figcaption>
+      </div>
+    </figure>
+
+<figure class="piece" data-cat="ceramics">
+      <div class="frame" style="--ratio: 4 / 5">
+        <button type="button" aria-label="View Title of piece 10 larger"><img src="images/IMG_4700.jpeg" alt="Title of piece 10"></button>
+        <div class="placeholder">Add your image<code>images/IMG_4700.jpeg</code></div>
+        <figcaption><div class="title">Untitled Bottle</div><div class="meta">Wood fired, stoneware, 2025</div></figcaption>
+        <div class="more">
+          <img src="images/IMG_4699.jpeg" alt="Title of piece 10, detail">
+        </div>
+      </div>
+    </figure>
+
+<figure class="piece" data-cat="ceramics">
+      <div class="frame" style="--ratio: 4 / 5">
+        <button type="button" aria-label="View Title of piece 10 larger"><img src="images/IMG_5083.jpeg" alt="Title of piece 10"></button>
+        <div class="placeholder">Add your image<code>images/IMG_4700.jpeg</code></div>
+        <figcaption><div class="title">Untitled Sculpture</div><div class="meta">Earthware, 2025</div></figcaption>
+      </div>
+    </figure>
+
+<figure class="piece" data-cat="metal">
+      <div class="frame" style="--ratio: 4 / 5">
+        <button type="button" aria-label="View Title of piece 10 larger"><img src="images/IMG_6414.jpeg" alt="Title of piece 10"></button>
+        <div class="placeholder">Add your image<code>images/IMG_4700.jpeg</code></div>
+        <figcaption><div class="title">Lily</div><div class="meta">Copper, 2026</div></figcaption>
+      </div>
+    </figure>
+
+<figure class="piece" data-cat="process">
+      <div class="frame" style="--ratio: 4 / 5">
+        <button type="button" aria-label="View Title of piece 10 larger"><img src="images/IMG_6421.jpeg" alt="Title of piece 10"></button>
+        <div class="placeholder">Add your image<code>images/IMG_4700.jpeg</code></div>
+        <figcaption><div class="title">Pop For a Pedophile</div><div class="meta">Wax sprue tree, 2025</div></figcaption>
+      </div>
+    </figure>
+
+<figure class="piece" data-cat="2d">
+      <div class="frame" style="--ratio: 4 / 5">
+        <button type="button" aria-label="View Title of piece 10 larger"><img src="images/IMG_0441.JPG" alt="Title of piece 10"></button>
+        <div class="placeholder">Add your image<code>images/IMG_4700.jpeg</code></div>
+        <figcaption><div class="title">Liberty and Justice For All </div><div class="meta">Digital collage, 2026</div></figcaption>
+      </div>
+    </figure>
+
+<figure class="piece" data-cat="2d">
+      <div class="frame" style="--ratio: 4 / 5">
+        <button type="button" aria-label="View Title of piece 10 larger"><img src="images/IMG_0444.JPG" alt="Title of piece 10"></button>
+        <div class="placeholder">Add your image<code>images/IMG_4700.jpeg</code></div>
+        <figcaption><div class="title">Bite The Shit Out of It</div><div class="meta">Digital collage, 2026</div></figcaption>
+      </div>
+    </figure>
+
+<figure class="piece" data-cat="2d">
+      <div class="frame" style="--ratio: 4 / 5">
+        <button type="button" aria-label="View Title of piece 10 larger"><img src="images/IMG_0451.JPG" alt="Title of piece 10"></button>
+        <div class="placeholder">Add your image<code>images/IMG_4700.jpeg</code></div>
+        <figcaption><div class="title">High Excitement Videos</div><div class="meta">Digital collage, 2026</div></figcaption>
+      </div>
+    </figure>
+
+<figure class="piece" data-cat="2d">
+      <div class="frame" style="--ratio: 4 / 5">
+        <button type="button" aria-label="View Title of piece 10 larger"><img src="images/IMG_0453.JPG" alt="Title of piece 10"></button>
+        <div class="placeholder">Add your image<code>images/IMG_4700.jpeg</code></div>
+        <figcaption><div class="title">Pictorial Evidence</div><div class="meta">Digital collage, 2026</div></figcaption>
+      </div>
+    </figure>
+
+<figure class="piece" data-cat="process">
+      <div class="frame" style="--ratio: 4 / 5">
+        <button type="button" aria-label="View Title of piece 10 larger"><img src="images/IMG_4296.jpeg" alt="Title of piece 10"></button>
+        <div class="placeholder">Add your image<code>images/IMG_4700.jpeg</code></div>
+        <figcaption><div class="title">RESIST!</div><div class="meta">Cast bronze sprue tree, 2025</div></figcaption>
+      </div>
+    </figure>
+
+<figure class="piece" data-cat="process">
+      <div class="frame" style="--ratio: 4 / 5">
+        <button type="button" aria-label="View Title of piece 10 larger"><img src="images/IMG_4575.jpeg" alt="Title of piece 10"></button>
+        <div class="placeholder">Add your image<code>images/IMG_4700.jpeg</code></div>
+        <figcaption><div class="title">Pink Fish</div><div class="meta">Forged steel, 2025</div></figcaption>
+      </div>
+    </figure>
+
+<figure class="piece" data-cat="process">
+      <div class="frame" style="--ratio: 4 / 5">
+        <button type="button" aria-label="View Title of piece 10 larger"><img src="images/IMG_4655.jpeg" alt="Title of piece 10"></button>
+        <div class="placeholder">Add your image<code>images/IMG_4700.jpeg</code></div>
+        <figcaption><div class="title">RESIST!</div><div class="meta">Wax sprue trees, 2025</div></figcaption>
+      </div>
+    </figure>
+
+<figure class="piece" data-cat="process">
+      <div class="frame" style="--ratio: 4 / 5">
+        <button type="button" aria-label="View Title of piece 10 larger"><img src="images/IMG_4796.jpeg" alt="Title of piece 10"></button>
+        <div class="placeholder">Add your image<code>images/IMG_4700.jpeg</code></div>
+        <figcaption><div class="title">Coat Rack</div><div class="meta">Hot chisel, 2025</div></figcaption>
+      </div>
+    </figure>
+
+<figure class="piece" data-cat="metal resist">
+      <div class="frame" style="--ratio: 4 / 5">
+        <button type="button" aria-label="View Title of piece 10 larger"><img src="images/IMG_5009.jpeg" alt="Title of piece 10"></button>
+        <div class="placeholder">Add your image<code>images/IMG_4700.jpeg</code></div>
+        <figcaption><div class="title">RESIST! Brooch</div><div class="meta">Cast bronze, powder coat, 2025</div></figcaption>
+      </div>
+    </figure>
+
+<figure class="piece" data-cat="metal resist">
+      <div class="frame" style="--ratio: 4 / 5">
+        <button type="button" aria-label="View Title of piece 10 larger"><img src="images/IMG_5011.jpeg" alt="Title of piece 10"></button>
+        <div class="placeholder">Add your image<code>images/IMG_4700.jpeg</code></div>
+        <figcaption><div class="title">RESIST! Necklace</div><div class="meta">Cast bronze, powder coat, brass chain, 2025</div></figcaption>
+      </div>
+    </figure>
+
+<figure class="piece" data-cat="process">
+      <div class="frame" style="--ratio: 4 / 5">
+        <button type="button" aria-label="View Title of piece 10 larger"><img src="images/IMG_6531.jpeg" alt="Title of piece 10"></button>
+        <div class="placeholder">Add your image<code>images/IMG_4700.jpeg</code></div>
+        <figcaption><div class="title">Yearning to Breath Free</div><div class="meta">Steel matrix die process, 2026</div></figcaption>
+      </div>
+<div class="more">
+          <img src="images/IMG_6643.jpeg" alt="Title of piece 10, detail">
+          <img src="images/IMG_6670.jpeg" alt="Title of piece 10, detail">
+        </div>
+    </figure>
+
+<figure class="piece" data-cat="process">
+      <div class="frame" style="--ratio: 4 / 5">
+        <button type="button" aria-label="View Title of piece 10 larger"><img src="images/IMG_7652.jpeg" alt="Title of piece 10"></button>
+        <div class="placeholder">Add your image<code>images/IMG_4700.jpeg</code></div>
+        <figcaption><div class="title">Yearning to Breath Free</div><div class="meta">repoussé process, 2026</div></figcaption>
+      </div>
+    </figure>
+
+<figure class="piece" data-cat="process">
+      <div class="frame" style="--ratio: 4 / 5">
+        <button type="button" aria-label="View Title of piece 10 larger"><img src="images/IMG_7266.jpeg" alt="Title of piece 10"></button>
+        <div class="placeholder">Add your image<code>images/IMG_4700.jpeg</code></div>
+        <figcaption><div class="title">Bike Chain</div><div class="meta">Cast silver sprue tree, 2026</div></figcaption>
+      </div>
+    </figure>
+
+<figure class="piece" data-cat="metal is it violent">
+      <div class="frame" style="--ratio: 4 / 5">
+        <button type="button" aria-label="View Title of piece 10 larger"><img src="images/IMG_6605.jpeg" alt="Title of piece 10"></button>
+        <div class="placeholder">Add your image<code>images/IMG_4700.jpeg</code></div>
+        <figcaption><div class="title">Pop For a Pedophile</div><div class="meta">Cast bronze, 2025</div></figcaption>
+      </div>
+    </figure>
+
+<figure class="piece" data-cat="metal">
+      <div class="frame" style="--ratio: 4 / 5">
+        <button type="button" aria-label="View Title of piece 10 larger"><img src="images/IMG_7918.jpeg" alt="Title of piece 10"></button>
+        <div class="placeholder">Add your image<code>images/IMG_4700.jpeg</code></div>
+        <figcaption><div class="title">Copper Vessel</div><div class="meta">Raised copper, 2023</div></figcaption>
+      </div>
+    </figure>
+
+<figure class="piece" data-cat="process">
+      <div class="frame" style="--ratio: 4 / 5">
+        <button type="button" aria-label="View Title of piece 10 larger"><img src="images/IMG_9320.jpeg" alt="Title of piece 10"></button>
+        <div class="placeholder">Add your image<code>images/IMG_4700.jpeg</code></div>
+        <figcaption><div class="title">Brick of Hope</div><div class="meta">Mold process, 2026</div></figcaption>
+      </div>
+<div class="more">
+          <img src="images/IMG_9319.jpeg" alt="Title of piece 10, detail">
+          <img src="images/IMG_9318.jpeg" alt="Title of piece 10, detail">
+        </div>
+    </figure>
+
+<figure class="piece" data-cat="process">
+      <div class="frame" style="--ratio: 4 / 5">
+        <button type="button" aria-label="View Title of piece 10 larger"><img src="images/IMG_9365.jpeg" alt="Title of piece 10"></button>
+        <div class="placeholder">Add your image<code>images/IMG_4700.jpeg</code></div>
+        <figcaption><div class="title">Little Girl</div><div class="meta">Polystyrene lamination, 2026</div></figcaption>
+      </div>
+ <div class="more">
+          <img src="images/IMG_9366.jpeg" alt="Title of piece 10, detail">
+        </div>
+    </figure>
+
+
+<figure class="piece" data-cat="process">
+      <div class="frame" style="--ratio: 4 / 5">
+        <button type="button" aria-label="View Title of piece 10 larger"><img src="images/IMG_9544.jpeg" alt="Title of piece 10"></button>
+        <div class="placeholder">Add your image<code>images/IMG_4700.jpeg</code></div>
+        <figcaption><div class="title">Little Girl</div><div class="meta">Polystyrene Carving, 2026</div></figcaption>
+      </div>
+ <div class="more">
+          <img src="images/IMG_9552.jpeg" alt="Title of piece 10, detail">
+        </div>
+    </figure>
+
+<figure class="piece" data-cat="process">
+      <div class="frame" style="--ratio: 4 / 5">
+        <button type="button" aria-label="View Title of piece 10 larger"><img src="images/IMG_9586.jpeg" alt="Title of piece 10"></button>
+        <div class="placeholder">Add your image<code>images/IMG_4700.jpeg</code></div>
+        <figcaption><div class="title">Little Girl</div><div class="meta">Mockup, 2026</div></figcaption>
+      </div>
+    </figure>
+
+<figure class="piece" data-cat="process">
+      <div class="frame" style="--ratio: 4 / 5">
+        <button type="button" aria-label="View Title of piece 10 larger"><img src="images/IMG_9772.jpeg" alt="Title of piece 10"></button>
+        <div class="placeholder">Add your image<code>images/IMG_4700.jpeg</code></div>
+        <figcaption><div class="title">Little Girl</div><div class="meta">Process, 2026</div></figcaption>
+      </div>
+<div class="more">
+          <img src="images/IMG_9835.jpeg" alt="Title of piece 10, detail">
+        </div>
+    </figure>
+
+<figure class="piece" data-cat="process">
+      <div class="frame" style="--ratio: 4 / 5">
+        <button type="button" aria-label="View Title of piece 10 larger"><img src="images/IMG_9853.jpeg" alt="Title of piece 10"></button>
+        <div class="placeholder">Add your image<code>images/IMG_4700.jpeg</code></div>
+        <figcaption><div class="title">Billy Club</div><div class="meta">Sand mold, 2026</div></figcaption>
+      </div>
+    </figure>
+
+<figure class="piece" data-cat="metal is it violent">
+      <div class="frame" style="--ratio: 4 / 5">
+        <button type="button" aria-label="View Title of piece 10 larger"><img src="images/IMG_9858.jpeg" alt="Title of piece 10"></button>
+        <div class="placeholder">Add your image<code>images/IMG_4700.jpeg</code></div>
+        <figcaption><div class="title">Lapel Pins</div><div class="meta">Cast silver, 2026</div></figcaption>
+      </div>
+    </figure>
+
+<figure class="piece" data-cat="sculpture is it violent">
+      <div class="frame" style="--ratio: 4 / 5">
+        <button type="button" aria-label="View Title of piece 10 larger"><img src="images/IMG_9896.jpeg" alt="Title of piece 10"></button>
+        <div class="placeholder">Add your image<code>images/IMG_4700.jpeg</code></div>
+        <figcaption><div class="title">Little Girl</div><div class="meta">Cardboard tubes, polystyrene, joint compound, military grade radar absorbing Haze Grey™ coating, children’s backpack, 2026</div></figcaption>
+      </div>
+<div class="more">
+          <img src="images/IMG_9905.jpeg" alt="Title of piece 10, detail">
+          <img src="images/IMG_9914.jpeg" alt="Title of piece 10, detail">
+        </div>
+    </figure>
+
+<figure class="piece" data-cat="sculpture metal is it violent">
+      <div class="frame" style="--ratio: 4 / 5">
+        <button type="button" aria-label="View Title of piece 10 larger"><img src="images/IMG_9923.jpeg" alt="Title of piece 10"></button>
+        <div class="placeholder">Add your image<code>images/IMG_4700.jpeg</code></div>
+        <figcaption><div class="title">Raymundo Gutierre</div><div class="meta">Chemical weapons thrown by Greg Bovino, 
+ICE whistle, cast bronze , 2026</div></figcaption>
+      </div>
+<div class="more">
+          <img src="images/IMG_9916.jpeg" alt="Title of piece 10, detail">
+          <img src="images/IMG_9750.jpeg" alt="Title of piece 10, detail">
+        </div>
+    </figure>
+
+<figure class="piece" data-cat="sculpture ceramics is it violent">
+      <div class="frame" style="--ratio: 4 / 5">
+        <button type="button" aria-label="View Title of piece 10 larger"><img src="images/IMG_9925.jpeg" alt="Title of piece 10"></button>
+        <div class="placeholder">Add your image<code>images/IMG_4700.jpeg</code></div>
+        <figcaption><div class="title">Brick of Hope</div><div class="meta">Low fire stoneware, remnants of a crumbling empire, 2026</div></figcaption>
+      </div>
+<div class="more">
+          <img src="images/IMG_9927.jpeg" alt="Title of piece 10, detail">
+          <img src="images/IMG_9928.jpeg" alt="Title of piece 10, detail">
+        </div>
+    </figure>
+
+<figure class="piece" data-cat="metal is it violent">
+      <div class="frame" style="--ratio: 4 / 5">
+        <button type="button" aria-label="View Title of piece 10 larger"><img src="images/IMG_9937.jpeg" alt="Title of piece 10"></button>
+        <div class="placeholder">Add your image<code>images/IMG_4700.jpeg</code></div>
+        <figcaption><div class="title">Gavel</div><div class="meta">Cast bronze, 2026</div></figcaption>
+      </div>
+<div class="more">
+          <img src="images/IMG_9939.jpeg" alt="Title of piece 10, detail">
+        </div>
+    </figure>
+
+<figure class="piece" data-cat="metal is it violent">
+      <div class="frame" style="--ratio: 4 / 5">
+        <button type="button" aria-label="View Title of piece 10 larger"><img src="images/IMG_9944.jpeg" alt="Title of piece 10"></button>
+        <div class="placeholder">Add your image<code>images/IMG_4700.jpeg</code></div>
+        <figcaption><div class="title">Pitchfork</div><div class="meta">Forged steel, red juniper, 2026</div></figcaption>
+      </div>
+<div class="more">
+          <img src="images/IMG_9943.jpeg" alt="Title of piece 10, detail">
+        </div>
+    </figure>
+
+<figure class="piece" data-cat="metal is it violent">
+      <div class="frame" style="--ratio: 4 / 5">
+        <button type="button" aria-label="View Title of piece 10 larger"><img src="images/IMG_9946.jpeg" alt="Title of piece 10"></button>
+        <div class="placeholder">Add your image<code>images/IMG_4700.jpeg</code></div>
+        <figcaption><div class="title">Billy Club</div><div class="meta">Cast aluminum, 2026</div></figcaption>
+        </div>
+    </figure>
+
+<figure class="piece" data-cat="metal is it violent">
+      <div class="frame" style="--ratio: 4 / 5">
+        <button type="button" aria-label="View Title of piece 10 larger"><img src="images/IMG_9955.jpeg" alt="Title of piece 10"></button>
+        <div class="placeholder">Add your image<code>images/IMG_4700.jpeg</code></div>
+        <figcaption><div class="title">Guillotine</div><div class="meta">Fabricated copper, silver, 2026</div></figcaption>
+      </div>
+<div class="more">
+          <img src="images/IMG_9960.jpeg" alt="Title of piece 10, detail">
+        </div>
+    </figure>
+
+  </div>
+
+  <section class="about" id="about">
+    <div>
+      <h2>About</h2>
+    </div>
+    <div class="prose">
+      <!-- EDIT: put a photo of yourself at images/profile.jpg (or delete this block) -->
+      <div class="portrait">
+        <img src="images/Image 8.jpg" alt="Portrait of the artist">
+        <div class="placeholder">Optional portrait<br>images/profile.jpg</div>
+      </div>
+      <h3 class="bio-title">Artist Biography</h3>
+      <p>Danny Ness (b. 2004) is an interdisciplinary artist, revolutionary, and soon to be public school teacher. Born in Minneapolis, he grew up fearlessly exploring the world around him. Shaped by a lifelong curiosity for how the world works; Danny’s practice stems from asking critical questions in the face of injustice.</p>
+      <p>Everything he does is political; from what he eats, and what he wears, to how he travels, and how he spends his free time. Danny believes the populace has become lulled into complacency for the white supremacist and exploitive nature of capitalism, thrust upon us by old pedophilic white men and their dainty little egos. driven by his critical questioning and hope for change, he intensifies salient issues of the American people, inviting them to think critically, so they too can ask questions about the nature of the world they live in.</p>
+      
+      <p>Anywhere he goes, Danny commutes by bike or public transit. He vows to never own a car, and believes pick-up trucks only serve as gender affirming care for little boys who are coping with the most horrendous gender dysmorphia. Trucks are at the center of his eco-feminism lens, as trucks both pollute the earth through their excessive use of fossil fuels, and enable misogynistic behaviors such as cat calling and road rage through their confidence inflating size, sound, and stature.</p>
+      <h3 class="bio-title">Teaching Philosophy</h3>
+      <p>Art is for everyone. My classroom makes sure of it. The space I create in my classroom is universally accessible to all students. It fosters community and demystifies the artistic process. Students will find joy in making art in a community space — forging a lifelong appreciation for both.</p>
+      <p>Art and community foster the courage to try - bravery, perseverance, and effort; the clarity to see - visual literacy, critical thinking, and empathy; and the freedom to be - creativity, independence, voice, and self-expression.</p>
+      <p>By developing strong relationships and understandings of my students I can effectively implement CRT, SEL, TESOL strategies, belonging accommodations, and a social justice aptitude that will help make all students feel welcome in the classroom.</p>
+      <p>As a teacher I want to share my knowledge and power; I believe in a democratic classroom where students choose how and what they want to learn, and where everyone can learn from each other.</p>
+      <p>Students are encouraged to do things their own way, even if that means breaking the rules because there is no such thing as perfect, and there is never one singular right way to solve a problem. Students are encouraged to look deeply, notice, ask question, then bridge those connection to their process. Challenging the status quo, being unreasonable, and experimenting, because everything is impossible until it is done.</p>
+      <p>My job is not to fix or beautify student work but instead amplify the unique perspective that each student brings to the classroom.</p>
+      <p>In short, I am a facilitator of the creative process, and I don’t intend to make the next generation of working artists; I simply want to share the gifts art and community have given me, with my students.</p>
+    </div>
+  </section>
+
+  <section class="cv" id="cv">
+    <h2>CV</h2>
+    <div class="prose">
+      <!-- EDIT: your CV, filled in from your resume. To add an entry, copy one <li> line and paste it under
+           the last one in that list. Optional: put a PDF of your CV next to this index.html named cv.pdf
+           and keep the download link at the bottom. -->
+      <h3 class="bio-title">Contact</h3>
+      <ul>
+        <li><a href="mailto:Dannyness13@gmail.com">Dannyness13@gmail.com</a></li>
+        <li><a href="https://instagram.com/danny.ness.art">Instagram: @danny.ness.art</a></li>
+      </ul>
+      <h3 class="bio-title">Education</h3>
+      <ul class="cv-list">
+        <li><span class="yr">May 2027</span><span>BS, Art Education, University of Wisconsin–La Crosse, La Crosse, WI</span></li>
+      </ul>
+      <h3 class="bio-title">Teaching / Professional Experience</h3>
+      <div class="cv-job">
+        <div class="cv-job-head"><span>Student Teaching | Longfellow Middle School, La Crosse, WI</span><span class="yr">January – June 2027</span></div>
+        <p class="cv-job-sub">Middle School · Cooperating teacher: Clint Grabhorn</p>
+      </div>
+      <div class="cv-job">
+        <div class="cv-job-head"><span>Studio Assistant | UWL Art Department, La Crosse, WI</span><span class="yr">January 2025 – May 2027</span></div>
+        <p class="cv-job-sub">College · Professor: Bradly Nichols</p>
+      </div>
+      <div class="cv-job">
+        <div class="cv-job-head"><span>Field II Experience | Central High School, La Crosse, WI</span><span class="yr">September – December 2026</span></div>
+        <p class="cv-job-sub">High School · Cooperating teacher: Lori Aschenbrener</p>
+      </div>
+      <div class="cv-job">
+        <div class="cv-job-head"><span>Field I Experience | Hintgen Elementary, La Crosse, WI</span><span class="yr">February – June 2026</span></div>
+        <p class="cv-job-sub">Pre-K through 5th Grade · Cooperating teacher: James Oldenburg</p>
+      </div>
+      <h3 class="bio-title">Licenses</h3>
+      <ul class="cv-list">
+        <li><span class="yr">2026</span><span>Wisconsin DPI Substitute Teaching License (Visual Arts, Grades K–12)</span></li>
+      </ul>
+      <h3 class="bio-title">Professional Development</h3>
+      <ul class="cv-list">
+        <li><span class="yr">March 2026</span><span>The National Council on Education for the Ceramic Arts (NCECA), Detroit, MI</span></li>
+        <li><span class="yr">October 2026</span><span>Wisconsin Art Education Association (WAEA) Fall Conference, Waunakee, WI</span></li>
+      </ul>
+      <h3 class="bio-title">Exhibitions</h3>
+      <ul class="cv-list">
+        <li><span class="yr">2025–26</span><span><em>Artists in Progress</em>, Rivoli Arts District, curated by Jacqueline Marcou (La Crosse, WI) — Group</span></li>
+        <li><span class="yr">2026</span><span><em>UWL All Student Juried Show</em>, UWL Gallery, juried by Lettie Jane Rennekamp (La Crosse, WI) — Group</span></li>
+        <li><span class="yr">2026</span><span><em>UWL All Student Juried Follow-up Show</em>, Murphy Library (La Crosse, WI) — Group</span></li>
+        <li><span class="yr">2026</span><span><em>Deal Breakers &amp; Deal Makers Student Show</em>, Murphy Library (La Crosse, WI) — Group</span></li>
+        <li><span class="yr">2026</span><span><em>Artists in Progress 2</em>, Rivoli Arts District, curated by Jacqueline Marcou (La Crosse, WI) — Group</span></li>
+        <li><span class="yr">2026</span><span><em>UWL Senior Show</em>, UWL Gallery (La Crosse, WI) — Group</span></li>
+      </ul>
+      <h3 class="bio-title">Awards / Grants</h3>
+      <ul class="cv-list">
+        <li><span class="yr">November 2025</span><span>UWL Undergraduate Research &amp; Creativity Grant</span></li>
+        <li><span class="yr">February 2026</span><span>Bill Fiorini Award for Metals, UWL All Student Juried Show</span></li>
+      </ul>
+      <p style="margin-top: 2rem"><a href="cv.pdf">Download CV (PDF)</a></p>
+    </div>
+  </section>
+  <!-- Your old Contact section, in case you want it back (swap it in for the CV section above):
+  <section class="contact" id="contact">
+    <h2>Contact</h2>
+    <ul>
+      <li><a href="mailto:Dannyness13@gmail.com">Dannyness13@gmail.com</a></li>
+      <li><a href="https://instagram.com/danny.ness.art">Instagram: @danny.ness.art</a></li>
+    </ul>
+  </section>
+  -->
+</main>
+
+<footer>© <span id="year"></span> Danny Ness. All artwork is copyrighted by the artist.</footer>
+
+<dialog id="viewer" aria-label="Enlarged artwork">
+  <button type="button" class="close" id="closeViewer">Close</button>
+  <button type="button" class="nav prev" id="prevImg" aria-label="Previous image" hidden>&#8249;</button>
+  <img id="viewerImg" alt="">
+  <button type="button" class="nav next" id="nextImg" aria-label="Next image" hidden>&#8250;</button>
+  <div class="cap" id="viewerCap"></div>
+  <div class="count" id="viewerCount" aria-live="polite"></div>
+</dialog>
+
+<script>
+  // Always open or refresh at the title page, rather than restoring About/CV scroll position.
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  function resetToTitle() {
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    document.documentElement.style.scrollBehavior = 'auto';
+    window.scrollTo(0, 0);
+    requestAnimationFrame(function () {
+      window.scrollTo(0, 0);
+      document.documentElement.style.removeProperty('scroll-behavior');
+    });
+  }
+  resetToTitle();
+  window.addEventListener('pageshow', resetToTitle);
+  // Order the wall by the year in each piece's details line (newest first).
+  // Pieces with the same year keep the order they have in this file.
+  // To show oldest first instead, swap b.year - a.year for a.year - b.year.
+  (function () {
+    var wall = document.getElementById('wall');
+    var list = Array.prototype.slice.call(wall.querySelectorAll('figure.piece')).map(function (el, i) {
+      var meta = el.querySelector('.meta');
+      var years = meta ? meta.textContent.match(/\b(?:19|20)\d{2}\b/g) : null;
+      return { el: el, i: i, year: years ? parseInt(years[years.length - 1], 10) : -Infinity };
+    });
+    list.sort(function (a, b) { return (b.year - a.year) || (a.i - b.i); });
+    list.forEach(function (item) { wall.appendChild(item.el); });
+  })();
+
+  // Mark any image that can't be found so its placeholder shows instead
+  function markMissing(img) {
+    var holder = img.closest('.frame') || img.closest('.portrait') || img.closest('.name-image');
+    if (holder) holder.classList.add('missing');
+  }
+  document.querySelectorAll('.frame > button img, .portrait img, .name-image img').forEach(function (img) {
+    img.addEventListener('error', function () { markMissing(img); });
+    if (img.complete && img.naturalWidth === 0) markMissing(img);
+  });
+
+  // Name each piece for screen readers (captions are only visible on hover)
+  document.querySelectorAll('figure.piece').forEach(function (p) {
+    var t = p.querySelector('figcaption .title');
+    var cover = p.querySelector('.frame > button img');
+    var btn = p.querySelector('.frame > button');
+    if (!t || !cover || !btn) return;
+    var name = t.textContent.trim();
+    cover.alt = name;
+    btn.setAttribute('aria-label', 'View ' + name + ' larger');
+  });
+
+  // EDIT: the text that appears above the images when a category is clicked.
+  // Only "Is it violent?" and "Resist!" have a text block. To add one for another category,
+  // add a line like  metal: 'Your text here.',  using that button's data-filter name.
+  var categoryText = {
+    violent: `<strong><em>VIOLENCE!</em></strong>
+
+Americans will faithfully denounce it — until they label the person it’s against as an other: terrorist, criminal, thug, etc. If you “wouldn’t hurt a fly” but haven’t taken action against the Iran war, capital punishment, or police brutality, are you truly anti-violence? The hypocrisy of normalizing aristocratic violence while simultaneously disavowing proletariat violence serves only to hasten the malignant cancer of authoritarianism.
+
+If someone steps on your neck with their boot, and in turn, you cut off their leg, are you the transgressor? Who does the justice system serve when the proletariats who destroy a missile factory and kill no one are sent to prison, while the aristocrats who use those missiles to kill millions face no consequences? When an abuser’s violence is condoned and the victim’s condemned, oppression will persist.
+
+Through the use of scale, material, and objectivity, my work challenges viewers to reconsider their conceptions of violence. Each object carries its own associations to violence; whether that association is as explicit as a missile or as subliminal as a brick.
+
+Those in power hold the most recognized and brutal forms of violence — batons, gavels, chemical weapons, and long-range cruise missiles. Under the facade of freedom, democracy, justice, law, and order, aristocrats manufacture consent for their unrelenting violence. For those without state-sponsored power, violence takes a shrewd form — pop bottles, bricks, farm tools, and devices that sever. These tools, and the people who employ them, reject their realities and work towards another world.`,
+    resist: `The RESIST! series started with the piece <em>Have You No Sense of Decency?</em> AKA the “RESIST! flag”. I have since taken the RESIST! motif and applied it to everything from personal jewelry to street tags.`
+  };
+  var catTextEl = document.getElementById('catText');
+  function showCategoryText(f) {
+    var t = categoryText[f] || '';
+    // A blank line in the text starts a new paragraph; <em>italics</em> work too.
+    catTextEl.innerHTML = t ? t.split(/\n\s*\n/).map(function (para) { return '<p>' + para.trim() + '</p>'; }).join('') : '';
+    catTextEl.hidden = !t;
+    document.getElementById('violentIntroArtwork').hidden = f !== 'violent';
+  }
+
+  // Use the same missing-image treatment as the portfolio frames.
+  var violentIntroImage = document.getElementById('violentIntroImage');
+  function updateViolentIntroImage() {
+    violentIntroImage.parentElement.classList.toggle('missing', !violentIntroImage.complete || violentIntroImage.naturalWidth === 0);
+  }
+  violentIntroImage.addEventListener('load', updateViolentIntroImage);
+  violentIntroImage.addEventListener('error', updateViolentIntroImage);
+  updateViolentIntroImage();
+
+  // Category filters
+  var buttons = document.querySelectorAll('.filters button');
+  var pieces = document.querySelectorAll('figure.piece');
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      buttons.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      var f = btn.dataset.filter;
+      showCategoryText(f);
+      applyFilter(f);
+      layoutWall();
+    });
+  });
+  // "All" shows everything except pieces in the Process category (they only appear under Process).
+  function applyFilter(f) {
+    pieces.forEach(function (p) {
+      var cats = p.dataset.cat.split(/\s+/);
+      p.hidden = f === 'all' ? cats.indexOf('process') !== -1 : cats.indexOf(f) === -1;
+    });
+  }
+  applyFilter('metal');   // Show Metal pieces by default
+
+  // Extra images: mark the ones that can't be found, and badge covers that have more than one image
+  function loadedImages(p) {
+    var all = [p.querySelector('.frame > button img')].concat(Array.prototype.slice.call(p.querySelectorAll('.more img')));
+    return all.filter(function (im) { return im.complete && im.naturalWidth > 0; });
+  }
+  function addBadges() {
+    pieces.forEach(function (p) {
+      var n = loadedImages(p).length;
+      var old = p.querySelector('.badge');
+      if (old) old.remove();
+      if (n > 1) {
+        var b = document.createElement('span');
+        b.className = 'badge';
+        b.textContent = n + ' images';
+        var cap = p.querySelector('figcaption');
+        if (cap) cap.appendChild(b);
+      }
+    });
+  }
+  window.addEventListener('load', addBadges);
+
+  // Click a piece to view it larger (with arrows when it has several images)
+  var viewer = document.getElementById('viewer');
+  var viewerImg = document.getElementById('viewerImg');
+  var viewerCap = document.getElementById('viewerCap');
+  var viewerCount = document.getElementById('viewerCount');
+  var prevBtn = document.getElementById('prevImg');
+  var nextBtn = document.getElementById('nextImg');
+  var current = [], idx = 0;
+
+  function show(i) {
+    idx = (i + current.length) % current.length;
+    var img = current[idx];
+    viewerImg.src = img.currentSrc || img.src;
+    viewerImg.alt = img.alt;
+    viewerCount.textContent = current.length > 1 ? (idx + 1) + ' of ' + current.length : '';
+  }
+
+  pieces.forEach(function (p) {
+    var btn = p.querySelector('.frame button');
+    btn.addEventListener('click', function () {
+      if (p.querySelector('.frame').classList.contains('missing')) return;
+      current = loadedImages(p);
+      if (!current.length) return;
+      var capT = p.querySelector('figcaption .title'), capM = p.querySelector('figcaption .meta');
+      viewerCap.textContent = [capT && capT.textContent.trim(), capM && capM.textContent.trim()].filter(Boolean).join(' — ');
+      prevBtn.hidden = nextBtn.hidden = current.length < 2;
+      show(0);
+      viewer.showModal();
+    });
+  });
+  prevBtn.addEventListener('click', function () { show(idx - 1); });
+  nextBtn.addEventListener('click', function () { show(idx + 1); });
+  viewer.addEventListener('keydown', function (e) {
+    if (current.length < 2) return;
+    if (e.key === 'ArrowLeft') show(idx - 1);
+    if (e.key === 'ArrowRight') show(idx + 1);
+  });
+  document.getElementById('closeViewer').addEventListener('click', function () { viewer.close(); });
+  viewer.addEventListener('click', function (e) { if (e.target === viewer) viewer.close(); });
+
+  // Gap-free reading order: each piece goes into whichever column is currently shortest
+  // (ties go to the leftmost), so the wall reads left to right, then down, like a page of text.
+  var wallEl = document.getElementById('wall');
+  var order = Array.prototype.slice.call(pieces);
+  var masonryOn = false;
+  var resizeTimer;
+
+  function colCount() {
+    if (window.matchMedia('(max-width: 560px)').matches) return 1;
+    if (window.matchMedia('(max-width: 900px)').matches) return 2;
+    return 3;
+  }
+  function layoutWall() {
+    if (!masonryOn) return;
+    var cols = [], i;
+    wallEl.textContent = '';
+    for (i = 0; i < colCount(); i++) {
+      var c = document.createElement('div');
+      c.className = 'col';
+      wallEl.appendChild(c);
+      cols.push(c);
+    }
+    order.forEach(function (p) {
+      if (p.hidden) { cols[0].appendChild(p); return; }
+      var best = cols[0];
+      cols.forEach(function (c) { if (c.offsetHeight < best.offsetHeight) best = c; });
+      best.appendChild(p);
+    });
+  }
+  function layoutSoon() {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(layoutWall, 100);
+  }
+  function startMasonry() {
+    if (masonryOn) return;
+    masonryOn = true;
+    wallEl.classList.add('masonry');
+    layoutWall();
+  }
+
+  // Wait until the cover images have loaded (or failed) so their heights are known, then lay out once.
+  var covers = Array.prototype.slice.call(document.querySelectorAll('.frame > button img'));
+  var waiting = covers.filter(function (im) { return !im.complete; }).length;
+  if (!waiting) startMasonry();
+  covers.forEach(function (im) {
+    function done() { if (waiting > 0 && --waiting === 0) startMasonry(); layoutSoon(); }
+    if (!im.complete) { im.addEventListener('load', done); im.addEventListener('error', done); }
+  });
+  setTimeout(startMasonry, 5000);   // don't wait forever on a slow image
+  window.addEventListener('resize', layoutSoon);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutSoon);
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
